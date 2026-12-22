@@ -1274,10 +1274,46 @@ body.has-scrolled .scroll-progress {
   font-size: 1.07em;
 }
 
-.manifesto-body {
+.manifesto-grid {
   margin-top: clamp(52px, 8vw, 96px);
-  max-width: 780px;
-  margin-left: auto;
+  display: grid;
+  grid-template-columns: minmax(260px, 380px) minmax(0, 720px);
+  align-items: start;
+  justify-content: space-between;
+  gap: clamp(40px, 6vw, 88px);
+}
+
+.manifesto-portrait {
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  aspect-ratio: 1 / 1;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
+}
+
+.manifesto-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+  filter: saturate(0.24) contrast(1.06);
+  transform: scale(1.02);
+  transition:
+    filter 0.55s var(--ease-soft),
+    transform 0.75s var(--ease-cinema);
+}
+
+.manifesto-portrait:hover img {
+  filter: saturate(0.72) contrast(1.08);
+  transform: scale(1.05);
+}
+
+.manifesto-body {
+  max-width: 720px;
 }
 
 .manifesto-lead {
@@ -1316,22 +1352,6 @@ body.has-scrolled .scroll-progress {
   display: inline-flex;
   align-items: center;
   gap: 16px;
-}
-
-.profile-avatar {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-  filter: saturate(0.2) contrast(1.06);
-  transition: filter 0.45s var(--ease-soft), border-color 0.45s var(--ease-soft);
-}
-
-.profile-signoff:hover .profile-avatar {
-  filter: saturate(0.6) contrast(1.08);
-  border-color: rgba(245, 245, 247, 0.36);
 }
 
 .signature {
@@ -2074,8 +2094,17 @@ body.has-scrolled .scroll-progress {
     display: none;
   }
 
+  .manifesto-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .manifesto-portrait {
+    max-width: 340px;
+  }
+
   .manifesto-body {
-    margin-left: 0;
+    max-width: none;
   }
 
   .service-hover-bar {
