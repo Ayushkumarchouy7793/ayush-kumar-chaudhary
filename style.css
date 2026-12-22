@@ -2544,3 +2544,45 @@ body.has-scrolled .scroll-progress {
     display: none !important;
   }
 }
+
+
+/* === Portfolio P0 fixes (2026-12-22) === */
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero-pill-wa { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.hero-pill-wa:hover { background: transparent; color: var(--fg); }
+
+.reel-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2.5vw, 28px);
+}
+.reel-card {
+  display: flex; flex-direction: column; gap: 8px;
+  aspect-ratio: 4 / 5;
+  padding: 22px;
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 20px;
+  background: linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
+  color: var(--fg); text-decoration: none;
+  transition: transform 0.35s var(--ease-soft), border-color 0.35s var(--ease-soft), background 0.35s var(--ease-soft);
+}
+.reel-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.4); }
+.reel-index { font-size: 12px; letter-spacing: 0.12em; color: var(--fg-muted); }
+.reel-play {
+  margin-top: auto; width: 52px; height: 52px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 1px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.08);
+}
+.reel-title { font-size: clamp(20px, 2vw, 26px); font-weight: 600; letter-spacing: -0.02em; }
+.reel-desc { font-size: 14px; color: rgba(245,245,247,0.72); }
+.reel-meta { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fg-muted); }
+.work-note a { color: var(--fg); }
+.process-line { margin-top: 28px; font-size: 15px; color: rgba(245,245,247,0.74); }
+.studio-section { grid-template-columns: 1fr; }
+.contact-meta a { color: var(--fg); text-decoration: none; text-transform: none; letter-spacing: 0.02em; }
+@media (max-width: 900px) { .reel-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 560px) {
+  .reel-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .reel-card { padding: 16px; border-radius: 16px; }
+  .reel-title { font-size: 17px; }
+}
