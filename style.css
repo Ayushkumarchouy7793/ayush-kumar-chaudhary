@@ -2595,3 +2595,49 @@ body.has-scrolled .scroll-progress {
   border-radius: 14px; background: #000; display: block;
 }
 .reel-meta a { color: var(--fg); }
+
+
+/* === Systematic work grid (2026-12-22) === */
+.work-stats {
+  display: flex; flex-wrap: wrap; gap: clamp(20px, 4vw, 56px);
+  padding: 22px 0 30px; margin-bottom: 34px;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+.work-stat { display: flex; flex-direction: column; gap: 2px; }
+.work-stat strong { font-size: clamp(24px, 3vw, 36px); font-weight: 600; letter-spacing: -0.03em; }
+.work-stat span { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-muted); }
+
+.reel-grid { align-items: stretch; }
+.reel-card {
+  aspect-ratio: auto; padding: 0; overflow: hidden; gap: 0;
+  height: 100%;
+}
+.reel-media {
+  position: relative; aspect-ratio: 3 / 4; background: #000; overflow: hidden;
+}
+.reel-media-link {
+  display: grid; place-items: center;
+  background: linear-gradient(160deg, rgba(255,255,255,0.1), rgba(255,255,255,0.02));
+}
+.reel-media .reel-video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  aspect-ratio: auto; object-fit: cover; border-radius: 0;
+}
+.reel-tag {
+  position: absolute; top: 14px; left: 14px; z-index: 2;
+  padding: 5px 11px; border-radius: 999px;
+  font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  background: rgba(0,0,0,0.55); color: #fff;
+  border: 1px solid rgba(255,255,255,0.25);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.reel-body {
+  display: flex; flex-direction: column; gap: 5px;
+  padding: 18px 20px 20px; flex: 1;
+}
+.reel-body .reel-index { order: 0; }
+.reel-body .reel-title { margin: 0; }
+.reel-body .reel-desc { margin: 0; }
+.reel-body .reel-meta { margin-top: auto; padding-top: 8px; }
+.reel-media-link .reel-play { margin: 0; width: 60px; height: 60px; }
