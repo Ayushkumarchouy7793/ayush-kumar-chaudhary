@@ -2586,3 +2586,12 @@ body.has-scrolled .scroll-progress {
   .reel-card { padding: 16px; border-radius: 16px; }
   .reel-title { font-size: 17px; }
 }
+
+
+/* Reel video cards */
+.reel-card-video { aspect-ratio: auto; }
+.reel-video {
+  width: 100%; aspect-ratio: 9 / 16; object-fit: cover;
+  border-radius: 14px; background: #000; display: block;
+}
+.reel-meta a { color: var(--fg); }
