@@ -2641,3 +2641,12 @@ body.has-scrolled .scroll-progress {
 .reel-body .reel-desc { margin: 0; }
 .reel-body .reel-meta { margin-top: auto; padding-top: 8px; }
 .reel-media-link .reel-play { margin: 0; width: 60px; height: 60px; }
+
+/* === Portrait crop: face centred, wall patch out of frame (2026-12-22) === */
+.hero-media img { object-position: 72% 16%; }
+.manifesto-portrait img {
+  object-position: 70% 14%;
+  transform: scale(1.3);
+  transform-origin: 70% 30%;
+}
+.manifesto-portrait:hover img { transform: scale(1.35); }
